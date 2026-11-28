@@ -23,7 +23,8 @@ jobs:
           python-version: '3.12'
 
       - name: Pull latest pipeline from Gist (远程升级通道)
-        run: curl -sS -H "Authorization: Bearer ${{ secrets.GIST_TOKEN }}" -o pipeline.py "https://gist.githubusercontent.com/Eddy6530/6822f56e79031dede79a63244f1c3c4f/raw/pipeline_actions.py"
+        run: |
+          curl -sS -H "Authorization: Bearer ${{ secrets.GIST_TOKEN }}" -o pipeline.py "https://gist.githubusercontent.com/Eddy6530/6822f56e79031dede79a63244f1c3c4f/raw/pipeline_actions.py"
 
       - name: Install deps
         run: pip install pyyaml
